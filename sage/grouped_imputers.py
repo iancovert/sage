@@ -107,4 +107,6 @@ class GroupedMarginalImputer(GroupedImputer):
         # Make predictions.
         pred = self.model(x_)
         pred = pred.reshape(-1, self.samples, *pred.shape[1:])
+        if pred.dtype == np.float32:
+            return np.mean(pred, axis=1, dtype=np.float64).astype(np.float32)
         return np.mean(pred, axis=1)
